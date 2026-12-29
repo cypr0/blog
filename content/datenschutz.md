@@ -123,6 +123,20 @@ Vertrauliches kannst du verschlüsseln, der Schlüssel steht in der
 lesbar. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f
 DSGVO, mein berechtigtes Interesse ist, dir antworten zu können.
 
+## Wenn du mich anrufst
+
+Unter der Nummer im [Impressum](/impressum/) erreichst du einen Anrufbeantworter. Er
+läuft auf einer Fritzbox bei mir zu Hause, nicht bei einem Dienst im Internet.
+
+- **Gespeichert werden** deine Rufnummer, falls du sie mitsendest, der Zeitpunkt und
+  deine Nachricht.
+- **Wie lange:** Die Nachricht lösche ich, wenn die Sache erledigt ist. Der Eintrag in
+  der Anrufliste bleibt, bis neuere Anrufe ihn verdrängen.
+- **Außerdem beteiligt** ist mein Telefonanbieter, der den Anruf durchleitet.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, mein berechtigtes Interesse ist, dich
+zurückrufen zu können.
+
 ## Links zu anderen Seiten
 
 Erst wenn du einen Link anklickst, verbindet sich dein Browser mit der fremden Seite.

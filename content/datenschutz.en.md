@@ -122,6 +122,19 @@ You can encrypt confidential content; the key is in the
 your mail program. The
 legal basis is Art. 6(1)(f) GDPR; my legitimate interest is being able to answer you.
 
+## When you call me
+
+The number in the [legal notice](/en/legal-notice/) reaches an answering machine. It runs
+on a Fritzbox router at my home, not on a service on the internet.
+
+- **What is stored:** your phone number, if you transmit it, the time and your message.
+- **How long:** I delete the message once the matter is settled. The entry in the call
+  list stays until newer calls push it out.
+- **Also involved** is my telephone provider, which carries the call.
+
+The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is being able to call you
+back.
+
 ## Links to other sites
 
 Your browser only connects to another site when you click a link. That site does not
