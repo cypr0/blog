@@ -1,0 +1,54 @@
+name: Release
+
+# A monthly snapshot, named year.month.number like in k8s-ops, if anything
+# changed since the last one. Publishing does not depend on it: every push to
+# main already builds an image.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 1 * *"
+
+permissions: {}
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    name: Release
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Release if there are changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          IMAGE: ghcr.io/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tags="$(gh api --paginate "repos/$GH_REPO/releases" --jq '.[].tag_name')"
+          last="$(grep -xE '[0-9]{4}\.[0-9]+\.[0-9]+' <<<"$tags" | sort -V | tail -1 || true)"
+
+          changes="First release."
+          if [[ -n "$last" ]]; then
+            changes="$(gh api "repos/$GH_REPO/compare/$last...$GITHUB_SHA" \
+              --jq '.commits[] | "- \(.commit.message | split("\n")[0]) (\(.sha[0:7]))"')"
+            if [[ -z "$changes" ]]; then
+              echo "Nothing new since $last"
+              exit 0
+            fi
+          fi
+
+          # Fails if this commit was never published, for example because of placeholders.
+          digest="$(docker buildx imagetools inspect "$IMAGE:sha-$GITHUB_SHA" \
+            --format '{{json .Manifest}}' | jq -er .digest)"
+
+          month="$(date -u +%Y.%-m)"
+          number=0
+          if [[ "$last" == "$month".* ]]; then number=$((${last##*.} + 1)); fi
+
+          printf '%s\n\nImage: %s@%s\n' "$changes" "$IMAGE" "$digest" |
+            gh release create "$month.$number" --target "$GITHUB_SHA" --title "$month.$number" --notes-file -
