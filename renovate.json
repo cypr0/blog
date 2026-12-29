@@ -1,0 +1,11 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests"],
+  "packageRules": [
+    {
+      "description": "Hugo in the image and Hugo on the laptop move together",
+      "matchPackageNames": ["ghcr.io/gohugoio/hugo", "hugo", "gohugoio/hugo"],
+      "groupName": "hugo"
+    }
+  ]
+}

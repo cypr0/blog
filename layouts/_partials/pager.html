@@ -1,0 +1,6 @@
+{{ if gt .TotalPages 1 }}
+<nav class="pager" aria-label="{{ T "pagesNav" }}">
+  {{ if .HasPrev }}<a href="{{ .Prev.URL }}">{{ T "newer" }}</a>{{ end }}
+  {{ if .HasNext }}<a href="{{ .Next.URL }}">{{ T "older" }}</a>{{ end }}
+</nav>
+{{ end }}

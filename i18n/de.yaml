@@ -1,0 +1,20 @@
+skip: Zum Inhalt
+mainNav: Hauptmenü
+languageNav: Sprache
+legalNav: Rechtliches
+pagesNav: Seiten
+newer: Neuere Artikel
+older: Ältere Artikel
+noPosts: Noch keine Artikel.
+noTopics: Noch keine Themen.
+topics: Themen
+readingTime: "{{ .Count }} Min. Lesezeit"
+dateFormat: "2. January 2006"
+notFoundTitle: Diese Seite gibt es nicht
+notFoundText: Der Link ist veraltet oder vertippt.
+notFoundLink: Alle Artikel ansehen
+theme: Farbschema
+themeSystem: System
+themeLight: Hell
+themeDark: Dunkel
+license: "Texte: {{ .Link }}, sofern nicht anders angegeben"

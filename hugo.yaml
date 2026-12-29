@@ -1,0 +1,49 @@
+baseURL: https://cisotop.de/
+title: cisotop
+copyright: © Philipp Rosch, CC BY 4.0
+# German at /, English at /en/.
+defaultContentLanguage: de
+defaultContentLanguageInSubdir: false
+enableRobotsTXT: true
+disableHugoGeneratorInject: true
+timeZone: Europe/Berlin
+
+languages:
+  de:
+    label: Deutsch
+    locale: de-DE
+    weight: 1
+    params:
+      tagline: Biotop für Informationssicherheit
+      description: Notizen aus dem laufenden Betrieb zu Erkennung, Härtung und Sicherheitsmanagement.
+  en:
+    label: English
+    locale: en-GB
+    weight: 2
+    params:
+      tagline: A biotope for information security
+      description: Field notes on detection, hardening and security management from systems in daily use.
+
+taxonomies:
+  tag: tags
+
+permalinks:
+  page:
+    posts: /:year/:slugorcontentbasename/
+
+pagination:
+  pagerSize: 15
+
+markup:
+  highlight:
+    # Classes instead of inline styles: the CSP forbids inline styles.
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: false
+
+outputs:
+  home: [html]
+  section: [html, rss]
+  taxonomy: [html]
+  term: [html, rss]

@@ -1,0 +1,4 @@
+{{ define "main" }}
+<h1>{{ T "notFoundTitle" }}</h1>
+<p>{{ T "notFoundText" }} {{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ T "notFoundLink" }}</a>{{ end }}</p>
+{{ end }}

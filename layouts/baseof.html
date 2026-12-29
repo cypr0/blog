@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }} – {{ site.Params.tagline }}{{ else if eq .Kind "404" }}{{ T "notFoundTitle" }} – {{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
+  {{ if ne .Kind "404" }}
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ if .IsTranslated }}{{ range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Name }}" href="{{ .Permalink }}">
+  {{ end }}{{ end }}
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Description | default site.Params.description }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+  {{ end }}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  {{ with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
+  {{ $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}
+  {{ $js := resources.Get "js/theme.js" | minify | fingerprint }}
+  {{- /* Not deferred: it has to pick the colours before the first paint. */}}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <a class="skip" href="#content">{{ T "skip" }}</a>
+  <header class="site-header">
+    <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}">{{ partial "brand.html" . }}</a>
+    <nav class="menu" aria-label="{{ T "mainNav" }}">
+      {{ range slice "/posts" "/tags" "/ueber" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}
+    </nav>
+    {{ partial "language-switch.html" . }}
+    {{ partial "theme-switch.html" . }}
+  </header>
+  <main id="content">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer">
+    <nav aria-label="{{ T "legalNav" }}">
+      {{ range slice "/impressum" "/datenschutz" }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+      {{ with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}">RSS</a>{{ end }}{{ end }}
+    </nav>
+    {{ $url := printf "https://creativecommons.org/licenses/by/4.0/%s" (cond (eq site.Language.Name "de") "deed.de" "") }}
+    <p>{{ T "license" (dict "Link" (printf "<a rel=\"license\" href=\"%s\">CC BY 4.0</a>" $url)) | safeHTML }}</p>
+  </footer>
+</body>
+</html>

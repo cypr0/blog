@@ -1,0 +1,20 @@
+skip: Skip to content
+mainNav: Main menu
+languageNav: Language
+legalNav: Legal
+pagesNav: Pages
+newer: Newer articles
+older: Older articles
+noPosts: No articles yet.
+noTopics: No topics yet.
+topics: Topics
+readingTime: "{{ .Count }} min read"
+dateFormat: "2 January 2006"
+notFoundTitle: This page does not exist
+notFoundText: The link is outdated or mistyped.
+notFoundLink: See all articles
+theme: Colour scheme
+themeSystem: System
+themeLight: Light
+themeDark: Dark
+license: "Texts: {{ .Link }} unless stated otherwise"

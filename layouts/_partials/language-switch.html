@@ -1,0 +1,18 @@
+{{- /* Links to the same page in the other language. A page without a
+translation leads to the closest page that exists there. */ -}}
+<nav class="languages" aria-label="{{ T "languageNav" }}">
+  {{ $page := . }}
+  {{ range hugo.Sites }}
+    {{ $code := .Language.Name }}
+    {{ $text := upper $code }}
+    {{ if eq $code $page.Language.Name }}
+      <span aria-current="true">{{ $text }}</span>
+    {{ else }}
+      {{ $target := .Home }}
+      {{ if eq $page.Kind "term" }}{{ with .GetPage "/tags" }}{{ $target = . }}{{ end }}{{ end }}
+      {{ if eq $page.Section "posts" }}{{ with .GetPage "/posts" }}{{ $target = . }}{{ end }}{{ end }}
+      {{ range $page.Translations }}{{ if eq .Language.Name $code }}{{ $target = . }}{{ end }}{{ end }}
+      <a href="{{ $target.RelPermalink }}" lang="{{ $code }}" hreflang="{{ $code }}" title="{{ .Language.Label }}">{{ $text }}</a>
+    {{ end }}
+  {{ end }}
+</nav>

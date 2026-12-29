@@ -1,0 +1,13 @@
+<ol class="posts">
+  {{ range . }}
+  <li>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (T "dateFormat") }}</time>
+    <div>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </li>
+  {{ else }}
+  <li><p>{{ T "noPosts" }}</p></li>
+  {{ end }}
+</ol>

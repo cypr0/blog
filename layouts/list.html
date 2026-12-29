@@ -1,0 +1,6 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ $p := .Paginate .RegularPages }}
+{{ partial "post-list.html" $p.Pages }}
+{{ partial "pager.html" $p }}
+{{ end }}
