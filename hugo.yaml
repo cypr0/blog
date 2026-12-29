@@ -42,8 +42,14 @@ markup:
     renderer:
       unsafe: false
 
+outputFormats:
+  llms:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+
 outputs:
-  home: [html]
+  home: [html, llms]
   section: [html, rss]
   taxonomy: [html]
   term: [html, rss]

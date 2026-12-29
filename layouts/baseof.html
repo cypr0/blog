@@ -18,6 +18,10 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
   {{ end }}
+  {{ if .Params.noindex }}<meta name="robots" content="noindex, noarchive">{{ end }}
+  {{ if .HasShortcode "imprint" }}{{ with resources.Get "js/imprint.js" | minify | fingerprint }}
+  <script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}{{ end }}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   {{ with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}{{ end }}
   {{ $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint }}

@@ -21,6 +21,12 @@ jobs:
       contents: read
       packages: write
       id-token: write # keyless cosign signature
+    env:
+      # Shown in the legal notice, kept out of the Git history.
+      IMPRINT_STREET: ${{ secrets.IMPRINT_STREET }}
+      IMPRINT_CITY: ${{ secrets.IMPRINT_CITY }}
+      IMPRINT_EMAIL: ${{ secrets.IMPRINT_EMAIL }}
+      IMPRINT_PHONE: ${{ secrets.IMPRINT_PHONE }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,6 +38,11 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          secret-envs: |
+            imprint_street=IMPRINT_STREET
+            imprint_city=IMPRINT_CITY
+            imprint_email=IMPRINT_EMAIL
+            imprint_phone=IMPRINT_PHONE
           outputs: type=local,dest=${{ runner.temp }}/site
 
       - name: Refuse to publish placeholders
@@ -57,6 +68,11 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          secret-envs: |
+            imprint_street=IMPRINT_STREET
+            imprint_city=IMPRINT_CITY
+            imprint_email=IMPRINT_EMAIL
+            imprint_phone=IMPRINT_PHONE
           platforms: linux/amd64
           sbom: true
           provenance: mode=max

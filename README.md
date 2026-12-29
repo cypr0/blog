@@ -40,6 +40,14 @@ Ein Push auf `main` baut die Seiten und legt sie als signiertes Image
 der Build ab. Wie der Webserver betrieben wird, steht in
 [k8s-ops](https://github.com/cypr0/k8s-ops/blob/main/docs/apps/blog.md).
 
+## Impressum
+
+Anschrift, E-Mail und Telefonnummer stehen nicht im Repo, sondern in den
+GitHub-Secrets `IMPRINT_STREET`, `IMPRINT_CITY`, `IMPRINT_EMAIL` und `IMPRINT_PHONE`.
+Der Build setzt sie ein. Fehlt eines, erscheint `PLATZHALTER` und der Build bricht ab.
+Versteckte Zeichen im HTML halten einfache Scraper ab, und Suchmaschinen sollen die
+Seite nicht aufnehmen.
+
 ## Jährlich
 
 `Expires` in der `security.txt` verlängern und die Datei neu signieren. Die Signatur

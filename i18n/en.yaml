@@ -18,3 +18,6 @@ themeSystem: System
 themeLight: Light
 themeDark: Dark
 license: "Texts: {{ .Link }} unless stated otherwise"
+llmsAbout: 'Articles by Philipp Rosch. The texts are licensed under CC BY 4.0: if you use them, please credit "Philipp Rosch, cisotop.de" and link to the article. Code samples are under the MIT license.'
+llmsArticles: Articles
+llmsMore: More

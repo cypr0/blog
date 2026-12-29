@@ -1,0 +1,21 @@
+# {{ site.Title }}
+
+> {{ site.Params.tagline }}. {{ site.Params.description }}
+
+{{ T "llmsAbout" }}
+
+## {{ T "llmsArticles" }}
+{{ range where site.RegularPages "Section" "posts" }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Date.Format "2006-01-02" }}{{ with .Description }}. {{ . }}{{ end }}
+{{- else }}
+{{ T "noPosts" }}
+{{- end }}
+
+## {{ T "llmsMore" }}
+{{ range slice "/ueber" "/posts" }}{{ with site.GetPage . }}
+- [{{ .Title }}]({{ .Permalink }}){{ end }}{{ end }}
+{{- with site.GetPage "/posts" }}{{ with .OutputFormats.Get "rss" }}
+- [RSS]({{ .Permalink }}){{ end }}{{ end }}
+{{- range .Translations }}
+- [llms.txt, {{ .Language.Label }}]({{ (.OutputFormats.Get "llms").Permalink }})
+{{- end }}
