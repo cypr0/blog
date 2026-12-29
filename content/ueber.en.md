@@ -24,5 +24,9 @@ People matter just as much to me. Awareness is more than a box to tick for compl
 people who can trust that a mistake will not get them into trouble report it early. This
 culture of trust also reduces insider risk.
 
+In this blog I share what I learn along the way: guides, code and experience from daily
+operation, including the failures. It is for everyone who has to put information security
+into practice, whether in engineering or in management.
+
 In my free time I am a SecDevOps enthusiast and enjoy extending my own Kubernetes
 cluster. This blog runs on it too.

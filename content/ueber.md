@@ -23,5 +23,9 @@ Genauso wichtig ist mir der Mensch. Awareness ist für mich mehr als ein Haken a
 Compliance-Liste: Wer darauf vertrauen kann, dass ein Fehler keinen Ärger bringt, meldet
 ihn früh. Diese Kultur des Vertrauens senkt auch das Risiko durch Innentäter.
 
+In diesem Blog teile ich, was ich dabei lerne: Anleitungen, Code und Erfahrungen aus dem
+Betrieb, auch die Fehlschläge. Er richtet sich an alle, die Informationssicherheit
+umsetzen müssen, ob in der Technik oder im Management.
+
 Privat bin ich überzeugter SecDevOps-Mensch und habe Spaß daran, meinen
 Kubernetes-Cluster immer weiter auszubauen. Dieser Blog läuft auch darauf.
