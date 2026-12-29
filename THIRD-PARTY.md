@@ -1,7 +1,7 @@
-# Fremde Bestandteile
+# Third-party components
 
-Die Farben für Codebeispiele in `assets/css/syntax.css` stammen aus den Stilen
-„github“ und „github-dark“ von [Chroma](https://github.com/alecthomas/chroma):
+The colours for code examples in `assets/css/syntax.css` come from the styles
+"github" and "github-dark" of [Chroma](https://github.com/alecthomas/chroma):
 
 ```text
 Copyright (C) 2017 Alec Thomas
@@ -124,5 +124,5 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-[Hugo](https://github.com/gohugoio/hugo) (Apache-2.0) erzeugt die Seiten, ist aber nicht
-Teil dieses Repos.
+[Hugo](https://github.com/gohugoio/hugo) (Apache-2.0) generates the pages but is not
+part of this repository.

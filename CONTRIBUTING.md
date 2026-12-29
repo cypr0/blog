@@ -1,10 +1,10 @@
-# Mitmachen
+# Contributing
 
-Tippfehler, falsche Befehle, veraltete Angaben: Korrekturen sind willkommen, am
-besten als Pull Request oder Issue. Eigene Artikel anderer erscheinen hier nicht.
+Typos, wrong commands, outdated information: corrections are welcome, preferably as a
+pull request or an issue. Articles by other authors are not published here.
 
-Mit einem Beitrag erklärst du dich einverstanden, dass er unter denselben
-Lizenzen steht wie der Teil, den du änderst (siehe [README](README.md#lizenz)).
+By contributing you agree that your contribution is covered by the same licence as the
+part you change (see the [README](README.md#licence)).
 
-Sicherheitslücken bitte nicht öffentlich melden, sondern an die Adresse in der
-[security.txt](static/.well-known/security.txt).
+Please do not report security vulnerabilities in public. Use the address in
+[security.txt](static/.well-known/security.txt) instead.

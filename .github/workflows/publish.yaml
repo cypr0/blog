@@ -49,7 +49,7 @@ jobs:
         env:
           SITE: ${{ runner.temp }}/site
         run: |
-          if grep -rl PLATZHALTER "$SITE"; then
+          if grep -rl PLACEHOLDER "$SITE"; then
             echo "::error::These pages still contain placeholders"
             exit 1
           fi

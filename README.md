@@ -1,62 +1,69 @@
 # cisotop.de
 
-Website und Texte meines Blogs, gebaut mit [Hugo](https://gohugo.io).
+Website and texts of my blog, built with [Hugo](https://gohugo.io). The articles are
+published in German and English.
 
-## Einrichten
+## Setup
 
 ```bash
 git config core.hooksPath .githooks
 ```
 
-Der Hook lässt keine Entwürfe durch: Das Repo ist öffentlich, und die Historie
-vergisst nichts. Ein Artikel wird erst committet, wenn er fertig ist.
+The hook blocks drafts: the repository is public and its history is permanent. An
+article is only committed once it is finished.
 
-## Schreiben
+## Writing
 
 ```bash
-hugo new content posts/mein-artikel
+hugo new content posts/my-article
 hugo server -D
 ```
 
-Der erste Befehl legt beide Sprachfassungen im selben Ordner an:
+The first command creates both language versions in the same folder:
 
-| Datei | Sprache | Adresse |
+| File | Language | Address |
 | --- | --- | --- |
-| `index.md` | Deutsch | `/2026/mein-artikel/` |
-| `index.en.md` | Englisch | `/en/2026/<slug>/` |
+| `index.md` | German | `/2026/my-article/` |
+| `index.en.md` | English | `/en/2026/<slug>/` |
 
-Der Umschalter DE/EN verbindet die beiden Dateien von selbst. Fehlt eine
-Fassung oder ist sie noch Entwurf, führt er zur Artikelliste der anderen
-Sprache. Feste Texte der Oberfläche stehen in `i18n/`.
+The DE/EN switch connects the two files automatically. If one version is missing or
+still a draft, it leads to the article list in the other language. Fixed interface texts
+are in `i18n/`.
 
-Die Vorschau läuft auf <http://localhost:1313>. Bilder gehören in den Ordner
-des Artikels. Zum Veröffentlichen in beiden Dateien `draft: false` setzen und
-auf `main` pushen.
+The preview runs at <http://localhost:1313>. Images belong in the folder of the article.
+To publish, set `draft: false` in both files and push to `main`.
 
-## Veröffentlichung
+## Publishing
 
-Ein Push auf `main` baut die Seiten und legt sie als signiertes Image
-`ghcr.io/cypr0/blog:main` ab. Solange irgendwo noch `PLATZHALTER` steht, bricht
-der Build ab. Wie der Webserver betrieben wird, steht in
+A push to `main` builds the pages and stores them as a signed image,
+`ghcr.io/cypr0/blog:main`. The build stops as long as `PLACEHOLDER` appears anywhere in
+the pages. How the web server is run is described in
 [k8s-ops](https://github.com/cypr0/k8s-ops/blob/main/docs/apps/blog.md).
 
-## Impressum
+## Releases
 
-Anschrift, E-Mail und Telefonnummer stehen nicht im Repo, sondern in den
-GitHub-Secrets `IMPRINT_STREET`, `IMPRINT_CITY`, `IMPRINT_EMAIL` und `IMPRINT_PHONE`.
-Der Build setzt sie ein. Fehlt eines, erscheint `PLATZHALTER` und der Build bricht ab.
-Versteckte Zeichen im HTML halten einfache Scraper ab, und Suchmaschinen sollen die
-Seite nicht aufnehmen.
+On the first of each month, a workflow creates a release named `year.month.number` if
+anything has changed. It lists the changes and the matching image. To create one at any
+other time, run `gh workflow run release.yaml`. Publishing does not depend on it: every
+push to `main` goes into a new image right away.
 
-## Jährlich
+## Legal notice
 
-`Expires` in der `security.txt` verlängern und die Datei neu signieren. Die Signatur
-gilt für den genauen Inhalt, also nie nur die fertige Datei unter `static/` ändern.
+Postal address, email address and phone number are not in this repository but in the
+GitHub secrets `IMPRINT_STREET`, `IMPRINT_CITY`, `IMPRINT_EMAIL` and `IMPRINT_PHONE`.
+The build inserts them. If one is missing, `PLACEHOLDER` appears and the build stops.
+Hidden characters in the HTML keep simple scrapers away, and search engines are asked
+not to index the page.
 
-## Lizenz
+## Once a year
 
-- **Texte und Grafiken** in `content/`: [CC BY 4.0](LICENSE-CONTENT.txt), sofern
-  nicht anders angegeben. Bitte „Philipp Rosch, cisotop.de“ nennen und verlinken.
-- **Code**, auch Codebeispiele in Artikeln: [MIT](LICENSE).
-- **Ausgenommen** sind der Name „cisotop“, das Logo und Fotos von Personen.
-- Fremde Bestandteile: [THIRD-PARTY.md](THIRD-PARTY.md)
+Extend `Expires` in `security.txt` and sign the file again. The signature covers the
+exact content, so never edit only the finished file under `static/`.
+
+## Licence
+
+- **Texts and graphics** in `content/`: [CC BY 4.0](LICENSE-CONTENT.txt), unless stated
+  otherwise. Please credit "Philipp Rosch, cisotop.de" and add a link.
+- **Code**, including code examples in articles: [MIT](LICENSE).
+- **Not included** are the name "cisotop", the logo and photos of people.
+- Third-party components: [THIRD-PARTY.md](THIRD-PARTY.md)

@@ -8,7 +8,7 @@ while IFS= read -r -d '' file; do
   fi
 done < <(git diff --cached --name-only --diff-filter=ACMR -z -- 'content/*.md')
 if ((${#drafts[@]})); then
-  echo "Entwürfe werden nicht committet (draft: true):" >&2
+  echo "Drafts are not committed (draft: true):" >&2
   printf '  %s\n' "${drafts[@]}" >&2
   exit 1
 fi
