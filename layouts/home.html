@@ -1,8 +1,6 @@
 {{ define "main" }}
-<div class="intro">
-  <h1>{{ site.Params.tagline }}</h1>
-  <p>{{ site.Params.description }}</p>
-</div>
+{{- /* Only the articles are visible; screen readers still get a page heading. */}}
+<h1 class="unseen">{{ (site.GetPage "/posts").Title }}</h1>
 {{ $p := .Paginate (where site.RegularPages "Section" "posts") }}
 {{ partial "post-list.html" $p.Pages }}
 {{ partial "pager.html" $p }}

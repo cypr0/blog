@@ -18,15 +18,15 @@ languages:
     locale: de-DE
     weight: 1
     params:
-      tagline: Teilen macht jeden CISO top
-      description: Ein digitaler Garten für Informationssicherheit, Datenschutz und Risikomanagement. Mit Code statt Excel und Platz für Fehlschläge.
+      tagline: Blog zu Informationssicherheit
+      description: Artikel zu ISMS, Datenschutz und Risikomanagement.
   en:
     label: English
     locale: en-GB
     weight: 2
     params:
-      tagline: Sharing makes every CISO top
-      description: A digital garden for information security, data protection and risk management. With code instead of Excel, and room for failures.
+      tagline: A blog on information security
+      description: Articles on ISMS, data protection and risk management.
 
 taxonomies:
   tag: tags
