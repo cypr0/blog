@@ -16,7 +16,7 @@ article is only committed once it is finished.
 
 ```bash
 hugo new content posts/my-article
-hugo server -D
+hugo server -D -F
 ```
 
 The first command creates both language versions in the same folder:
@@ -33,11 +33,16 @@ are in `i18n/`.
 The preview runs at <http://localhost:1313>. Images belong in the folder of the article.
 To publish, set `draft: false` in both files and push to `main`.
 
+To publish later, set `date` in both files to the day on which the article should appear.
+Until then it is missing from the website, but anybody can already read it in this
+repository.
+
 ## Publishing
 
 A push to `main` builds the pages and stores them as a signed image,
 `ghcr.io/cypr0/blog:main`. The build stops as long as `PLACEHOLDER` appears anywhere in
-the pages. How the web server is run is described in
+the pages. Every morning, a run checks whether a scheduled article has become due and
+builds a new image only in that case. How the web server is run is described in
 [k8s-ops](https://github.com/cypr0/k8s-ops/blob/main/docs/apps/blog.md).
 
 ## Releases

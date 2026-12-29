@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Articles dated in the future appear with the first build after that date.
+  schedule:
+    - cron: "7 5 * * *"
 
 permissions: {}
 
@@ -14,8 +17,46 @@ env:
   IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
+  due:
+    name: Check for due articles
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.check.outputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'schedule'
+        with:
+          persist-credentials: false
+
+      # Compares with the last image, not with yesterday, so a missed run is made up for.
+      - name: Build only if an article became due since the last image
+        id: check
+        run: |
+          set -euo pipefail
+          build=true
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            build=false
+            now="$(date +%s)"
+            created="$(docker buildx imagetools inspect "$IMAGE:main" \
+              --format '{{json .Image}}' | jq -er .created)"
+            last="$(date -d "$created" +%s)"
+            while IFS=: read -r file _ value; do
+              date="$(date -d "$value" +%s)"
+              if ((date > last && date <= now)); then
+                echo "Due: $file"
+                build=true
+              fi
+            done < <(grep -rH -m1 --include='*.md' '^date:' content/posts)
+          fi
+          echo "build=$build" >>"$GITHUB_OUTPUT"
+
   image:
     name: Build and publish
+    needs: due
+    if: needs.due.outputs.build == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -55,7 +96,7 @@ jobs:
           fi
 
       - name: Log in to GHCR
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
@@ -63,7 +104,7 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Push
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         id: push
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -82,10 +123,10 @@ jobs:
             ${{ env.IMAGE }}:sha-${{ github.sha }}
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
 
       - name: Sign
-        if: github.event_name == 'push'
+        if: github.event_name != 'pull_request'
         env:
           DIGEST: ${{ steps.push.outputs.digest }}
         run: cosign sign --yes "$IMAGE@$DIGEST"
