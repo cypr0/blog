@@ -42,7 +42,8 @@ der Build ab. Wie der Webserver betrieben wird, steht in
 
 ## Jährlich
 
-`Expires` in `static/.well-known/security.txt` verlängern.
+`Expires` in der `security.txt` verlängern und die Datei neu signieren. Die Signatur
+gilt für den genauen Inhalt, also nie nur die fertige Datei unter `static/` ändern.
 
 ## Lizenz
 

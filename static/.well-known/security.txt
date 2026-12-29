@@ -1,4 +1,122 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA384
+
+# cisotop security.txt
+# RFC 9116
+#
+#              _                                _
+#             (#)      |                       (#)
+#        |    (#)     (#)          |       |   (#)
+#       (#)    |  /   (#)         (#)     (#)   |
+#       (#)  \ | /  \  |          (#)   \ (#)   |  /
+#        |  \ \|/  / \ | /      \  |  /  \ | /  | /
+#      \ | / \|/ \|/  \|/        \ | /    \|/ \ |/
+#   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#       ~~~~~~~     ~~~~~~~~~~~      ~~~~~~~~    ~~~
+#
+#                  _           _
+#              ___(_)___  ___ | |_ ___  _ __
+#             / __| / __|/ _ \| __/ _ \| '_ \
+#            | (__| \__ \ (_) | || (_) | |_) |
+#             \___|_|___/\___/ \__\___/| .__/
+#                                      |_|
+#
+#               Biotop für Informationssicherheit
+#            A biotope for information security
+
+# ----------------------------------------------------------------------
+# KONTAKT / CONTACT
+# ----------------------------------------------------------------------
+
 Contact: mailto:security@cisotop.de
-Expires: 2027-12-01T00:00:00.000Z
 Preferred-Languages: de, en
+
+# OpenPGP-Schlüssel / OpenPGP key (via WKD, openpgpkey.cisotop.de)
+# 311D C8BF 2337 0726 FF37  BBE9 5915 34F1 FA1F DA24
+Encryption: openpgp4fpr:311DC8BF23370726FF37BBE9591534F1FA1FDA24
+Encryption: https://openpgpkey.cisotop.de/.well-known/openpgpkey/cisotop.de/hu/t5s8ztdbon8yzntexy6oz5y48etqsnbb?l=security
+
+# ----------------------------------------------------------------------
+# DEUTSCH
+# ----------------------------------------------------------------------
+#
+# Etwas gefunden? Danke, dass du dich meldest. Ein paar Zeilen genügen:
+#   * was betroffen ist und wie es sich nachstellen lässt
+#   * was ein Angreifer damit erreichen könnte
+#   * ob und wie ich dich nennen darf
+# Vertrauliches bitte verschlüsseln und den Betreff allgemein halten.
+#
+# Das darfst du testen:
+#   * die Website cisotop.de
+#   * den Inhalt von github.com/cypr0/blog und github.com/cypr0/k8s-ops
+# Andere Dienste unter *.cisotop.de sind privat und nicht freigegeben.
+# Hinweise dazu nehme ich trotzdem gern an.
+#
+# Bitte nicht:
+#   * Überlastungstests, Massenscans, Durchprobieren von Passwörtern
+#   * Phishing und andere Angriffe auf Menschen
+#   * fremde Daten ansehen, ändern oder kopieren. Hör auf, sobald die
+#     Lücke belegt ist.
+#
+# Das kannst du erwarten:
+#   * Antwort in der Regel innerhalb von 7 Tagen
+#   * Rückmeldung, bis das Problem behoben ist
+#   * keine rechtlichen Schritte, wenn du dich an diese Regeln hältst
+#   * auf Wunsch eine Nennung in dieser Datei
+# Gib mir bitte bis zu 90 Tage Zeit, bevor du etwas veröffentlichst.
+# Eine Belohnung in Geld gibt es nicht, dies ist ein privates Projekt.
+
+# ----------------------------------------------------------------------
+# ENGLISH
+# ----------------------------------------------------------------------
+#
+# Found something? Thank you for getting in touch. A few lines are enough:
+#   * what is affected and how to reproduce it
+#   * what an attacker could achieve with it
+#   * whether and how I may credit you
+# Please encrypt anything confidential and keep the subject line general.
+#
+# You may test:
+#   * the website cisotop.de
+#   * the content of github.com/cypr0/blog and github.com/cypr0/k8s-ops
+# Other services under *.cisotop.de are private and not open for testing.
+# I am still glad to hear about anything you notice there.
+#
+# Please do not:
+#   * run load tests or mass scans, or try out passwords
+#   * use phishing or other attacks on people
+#   * view, change or copy data that is not yours. Stop as soon as the
+#     vulnerability is proven.
+#
+# You can expect:
+#   * a reply, usually within 7 days
+#   * updates until the problem is fixed
+#   * no legal action if you follow these rules
+#   * credit in this file if you wish
+# Please give me up to 90 days before you publish anything.
+# There is no monetary reward, this is a private project.
+
+# ----------------------------------------------------------------------
+# DANKE / THANKS
+# ----------------------------------------------------------------------
+#
+# Noch niemand. / Nobody yet.
+
+# ----------------------------------------------------------------------
+# GÜLTIGKEIT / VALIDITY
+# ----------------------------------------------------------------------
+
+Expires: 2027-12-01T00:00:00Z
 Canonical: https://cisotop.de/.well-known/security.txt
+
+# Diese Datei ist signiert. So prüfst du sie / This file is signed. To verify:
+#   gpg --locate-external-keys security@cisotop.de
+#   curl -s https://cisotop.de/.well-known/security.txt | gpg --verify
+-----BEGIN PGP SIGNATURE-----
+
+iLEEARMJADkWIQQxHci/IzcHJv83u+lZFTTx+h/aJAUCazQB8hsUgAAAAAAEAA5t
+YW51MiwyLjUrMS4xMiwwLDMACgkQWRU08fof2iQgGQF/bod/l9pda1QZVwCIHuTd
+tqwld6wqOYgxhg8rB5/DkzBZEgfqEMVefPO2NxlQ4Fk9AX4rep7t9PybfCbI0ZjE
+/WLHKJAyP5w9kSlEe7KDVjTnaa9b39hd3EGZsVldiMPe2Uk=
+=EO9E
+-----END PGP SIGNATURE-----
