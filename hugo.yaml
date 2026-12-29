@@ -8,6 +8,10 @@ enableRobotsTXT: true
 disableHugoGeneratorInject: true
 timeZone: Europe/Berlin
 
+params:
+  # Shown on every article. An article by somebody else sets `author` itself.
+  author: Philipp Rosch
+
 languages:
   de:
     label: Deutsch

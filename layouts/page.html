@@ -3,7 +3,7 @@
   <header>
     <h1>{{ .Title }}</h1>
     {{ if eq .Section "posts" }}
-    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (T "dateFormat") }}</time>, {{ T "readingTime" .ReadingTime }}</p>
+    <p class="meta">{{ with .Param "author" }}{{ . }}, {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (T "dateFormat") }}</time>, {{ T "readingTime" .ReadingTime }}</p>
     {{ end }}
   </header>
   <div class="prose">{{ .Content }}</div>

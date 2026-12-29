@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }} – {{ site.Params.tagline }}{{ else if eq .Kind "404" }}{{ T "notFoundTitle" }} – {{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
   <meta name="description" content="{{ .Description | default site.Params.description }}">
+  {{ if eq .Section "posts" }}{{ if .IsPage }}{{ with .Param "author" }}<meta name="author" content="{{ . }}">{{ end }}{{ end }}{{ end }}
   <meta name="theme-color" content="#f4f1ea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
   {{ if ne .Kind "404" }}
