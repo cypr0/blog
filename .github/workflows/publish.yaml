@@ -5,8 +5,11 @@ on:
     branches: [main]
   pull_request:
   # Articles dated in the future appear with the first build after that date.
+  # Every two hours, because GitHub often starts scheduled runs many hours late.
   schedule:
-    - cron: "7 5 * * *"
+    - cron: "7 */2 * * *"
+  # Runs the same check by hand.
+  workflow_dispatch:
 
 permissions: {}
 
@@ -27,7 +30,7 @@ jobs:
       build: ${{ steps.check.outputs.build }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         with:
           persist-credentials: false
 
@@ -37,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           build=true
-          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             build=false
             now="$(date +%s)"
             created="$(docker buildx imagetools inspect "$IMAGE:main" \
