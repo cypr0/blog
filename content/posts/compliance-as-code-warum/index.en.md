@@ -4,6 +4,7 @@ slug: compliance-as-code-why
 date: 2027-01-04T06:00:00+01:00
 description: "Risk registers and audits show how things looked on one day. Why I prefer to treat requirements, checks and evidence like code, and where that reaches its limits."
 tags: ["Compliance as Code", "ISMS"]
+series: Compliance as Code
 draft: false
 ---
 

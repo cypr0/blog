@@ -1,0 +1,7 @@
+<!-- Source of share.png, the background of the preview images:
+     rsvg-convert share.svg | magick - -strip share.png (needs Inter Display) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <rect width="1200" height="630" fill="#161616"/>
+  <ellipse cx="1080" cy="315" rx="235" ry="302" fill="none" stroke="#e4572e" stroke-width="140"/>
+  <text x="80" y="566" font-family="Inter Display" font-weight="700" font-size="54" letter-spacing="-2.2" fill="#f4f1ea">cis<tspan fill="#e4572e">o</tspan>top</text>
+</svg>

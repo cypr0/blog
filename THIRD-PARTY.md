@@ -124,5 +124,9 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
+The titles in the preview images are set in
+[Inter](https://github.com/rsms/inter), Copyright (c) 2016 The Inter Project Authors,
+under the [SIL Open Font License 1.1](assets/fonts/InterDisplay-LICENSE.txt).
+
 [Hugo](https://github.com/gohugoio/hugo) (Apache-2.0) generates the pages but is not
 part of this repository.

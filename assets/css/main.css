@@ -70,6 +70,9 @@ code { font: .87em/1.5 var(--mono); background: var(--code); padding: .1em .3em;
 pre { overflow-x: auto; padding: 1rem 1.1rem; background: var(--code); border-radius: 8px; }
 pre code { padding: 0; background: none; }
 
+.series { display: block; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.series h2 { font-size: 1.15rem; margin: 0 0 .5rem; }
+.series ol { margin: 0; padding-left: 1.25rem; }
 .tags, .topics { list-style: none; padding: 0; }
 .tags { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: 3rem; font-size: .95rem; }
 .topics li { padding: .5rem 0; font-size: 1.15rem; }

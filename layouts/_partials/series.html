@@ -1,0 +1,10 @@
+{{- /* Links the parts of a series. Shown from the second published part on. */ -}}
+{{ with .Params.series }}
+{{ $parts := where (where site.RegularPages "Section" "posts") "Params.series" . }}
+{{ if gt (len $parts) 1 }}
+<nav class="series" aria-labelledby="series">
+  <h2 id="series">{{ T "series" }}: {{ . }}</h2>
+  <ol>{{ range sort $parts "Date" }}<li>{{ if eq . $ }}<span aria-current="page">{{ .Title }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>{{ end }}</ol>
+</nav>
+{{ end }}
+{{ end }}

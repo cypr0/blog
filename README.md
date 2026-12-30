@@ -30,6 +30,12 @@ The DE/EN switch connects the two files automatically. If one version is missing
 still a draft, it leads to the article list in the other language. Fixed interface texts
 are in `i18n/`.
 
+Parts of a series carry the same `series` in their front matter. From the second part on,
+each one shows a list of all parts.
+
+Each article gets a preview image for shared links with its title on it, drawn during the
+build (`layouts/_partials/share-image.html`).
+
 The preview runs at <http://localhost:1313>. Images belong in the folder of the article.
 To publish, set `draft: false` in both files and push to `main`.
 

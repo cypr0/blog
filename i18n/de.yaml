@@ -21,3 +21,4 @@ license: "Texte: {{ .Link }}, sofern nicht anders angegeben"
 llmsAbout: "Artikel von Philipp Rosch. Die Texte stehen unter CC BY 4.0: Bei Verwendung bitte „Philipp Rosch, cisotop.de“ nennen und den Artikel verlinken. Codebeispiele stehen unter der MIT-Lizenz."
 llmsArticles: Artikel
 llmsMore: Weiteres
+series: Serie

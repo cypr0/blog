@@ -1,0 +1,23 @@
+{{- /* Preview image for shared links: the title on share.png. Pages without an article show the tagline. */ -}}
+{{- $text := cond (and .IsPage (eq .Section "posts")) .Title site.Params.tagline -}}
+{{- $width := 640 -}}
+{{- /* The longest word has to fit on one line, long titles need smaller type. */ -}}
+{{- $longest := 1 -}}
+{{- range split (replace $text "-" "- ") " " }}{{ $longest = math.Max $longest (strings.RuneCount .) }}{{ end -}}
+{{- $size := math.Min 88 (div (mul $width 1.0) (mul $longest 0.52)) -}}
+{{- if gt (strings.RuneCount $text) 60 }}{{ $size = math.Min $size 60 }}{{ else if gt (strings.RuneCount $text) 36 }}{{ $size = math.Min $size 74 }}{{ end -}}
+{{- $size = int $size -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- $max := div (mul $width 1.0) (mul $size 0.54) -}}
+{{- range split $text " " -}}
+  {{- $try := strings.TrimSpace (printf "%s %s" $line .) -}}
+  {{- if and $line (gt (strings.RuneCount $try) $max) }}{{ $lines = $lines | append $line }}{{ $line = . }}{{ else }}{{ $line = $try }}{{ end -}}
+{{- end -}}
+{{- $lines = $lines | append $line -}}
+{{- $font := resources.Get "fonts/InterDisplay-Bold.ttf" -}}
+{{- $filters := slice -}}
+{{- range $i, $l := $lines -}}
+  {{- $filters = $filters | append (images.Text $l (dict "color" "#f4f1ea" "size" $size "x" 78 "y" (int (add 72 (mul $i $size 1.12))) "font" $font)) -}}
+{{- end -}}
+{{- return ((resources.Get "images/share.png").Filter $filters) -}}

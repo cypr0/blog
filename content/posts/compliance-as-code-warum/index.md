@@ -3,6 +3,7 @@ title: "Compliance as Code, Teil 1: Warum überhaupt?"
 date: 2027-01-04T06:00:00+01:00
 description: "Risikoregister und Audits zeigen, wie es an einem Tag aussah. Warum ich Anforderungen, Prüfungen und Nachweise lieber wie Code behandle, und wo das an Grenzen stößt."
 tags: ["Compliance as Code", "ISMS"]
+series: Compliance as Code
 draft: false
 ---
 

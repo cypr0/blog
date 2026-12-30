@@ -11,6 +11,9 @@ timeZone: Europe/Berlin
 params:
   # Shown on every article. An article by somebody else sets `author` itself.
   author: Philipp Rosch
+  # Profiles of the default author, for search engines only.
+  authorProfiles:
+    - https://github.com/cypr0
 
 languages:
   de:

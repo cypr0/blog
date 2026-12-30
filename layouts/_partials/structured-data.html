@@ -1,0 +1,16 @@
+{{- /* schema.org data for search engines. Not executed, so the CSP does not apply to it. */ -}}
+{{- $site := dict "@type" "WebSite" "@id" (printf "%s#website" site.Home.Permalink) "name" site.Title "url" site.Home.Permalink "description" site.Params.description "inLanguage" site.Language.Locale -}}
+{{- $data := dict -}}
+{{- if .IsHome -}}
+  {{- $data = $site -}}
+{{- else if and .IsPage (eq .Section "posts") -}}
+  {{- $name := .Param "author" -}}
+  {{- $author := dict "@type" "Person" "name" $name -}}
+  {{- if eq $name site.Params.author -}}
+    {{- with site.GetPage "/ueber" }}{{ $author = merge $author (dict "url" .Permalink) }}{{ end -}}
+    {{- with site.Params.authorProfiles }}{{ $author = merge $author (dict "sameAs" .) }}{{ end -}}
+  {{- end -}}
+  {{- $data = dict "@type" "BlogPosting" "headline" .Title "description" .Description "url" .Permalink "mainEntityOfPage" .Permalink "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "inLanguage" site.Language.Locale "author" $author "image" (partialCached "share-image.html" . .Permalink).Permalink "license" "https://creativecommons.org/licenses/by/4.0/" "isPartOf" $site -}}
+  {{- with .Params.tags }}{{ $data = merge $data (dict "keywords" .) }}{{ end -}}
+{{- end -}}
+{{- with $data }}<script type="application/ld+json">{{ merge . (dict "@context" "https://schema.org") | jsonify | safeJS }}</script>{{ end -}}
